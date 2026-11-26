@@ -3738,11 +3738,11 @@ function UI.new(options)
 		if diff < 60 then
 			return "Just now"
 		elseif diff < 3600 then
-			return math.floor(diff / 60) .. " min ago"
+			return math.floor(diff / 60) .. " 分钟前"
 		elseif diff < 86400 then
-			return math.floor(diff / 3600) .. " h ago"
+			return math.floor(diff / 3600) .. " 小时前"
 		else
-			return math.floor(diff / 86400) .. " d ago"
+			return math.floor(diff / 86400) .. " 天前"
 		end
 	end
 
@@ -3947,7 +3947,7 @@ function UI.new(options)
 	local fxLayer = frame(checkScreen, 0, 0, FINAL_W, FINAL_H)
 	fxLayer.ZIndex = 3
 
-	local checkText = text(checkScreen, "Correct Key!", 0, 156, FINAL_W, 22, 16, "text", Enum.TextXAlignment.Center)
+	local checkText = text(checkScreen, "正确的密钥呀!", 0, 156, FINAL_W, 22, 16, "text", Enum.TextXAlignment.Center)
 	markBoldFont(checkText)
 	checkText.TextTransparency = 1
 
@@ -3958,7 +3958,7 @@ function UI.new(options)
 	morph.Visible = false
 
 	-- "Loading Script.." card. It follows NotifStyle: the window shrinks into that notification's shape.
-	local MORPH_TITLE, MORPH_HINT = "Loading Script..", "Can take 1-2s..."
+	local MORPH_TITLE, MORPH_HINT = "加载脚本中呀", "请等待2-3秒呀"
 
 	local function morphLoader(parent, size, thickness, arcColor, trackColor, trackTransparency)
 		ring(parent, size, thickness, trackColor, trackTransparency)
@@ -4005,7 +4005,7 @@ function UI.new(options)
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
 				RichText = true,
-				Text = "<b>Loading script..</b>  <font color=\"#" .. C.muted:ToHex() .. "\">1-2s</font>",
+				Text = "<b>加载脚本中呀。。。</b>  <font color=\"#" .. C.muted:ToHex() .. "\">2-3秒呀</font>",
 				TextSize = 13,
 				TextColor3 = "text",
 				TextXAlignment = Enum.TextXAlignment.Left,
@@ -4089,7 +4089,7 @@ function UI.new(options)
 	local hubSubtitle = text(left, HUB_SUBTITLE, 66, 42, 190, 14, 12, "muted")
 	hubSubtitle.TextTruncate = Enum.TextTruncate.AtEnd
 
-	local licenseLabel = text(left, "License key", 22, 78, 228, 14, 11, "muted")
+	local licenseLabel = text(left, "许可证密钥呀", 22, 78, 228, 14, 11, "muted")
 
 	local inputBox = frame(left, 22, 96, 228, 36, "input", 0)
 	inputBox.ClipsDescendants = true
@@ -4146,7 +4146,7 @@ function UI.new(options)
 		BackgroundColor3 = "btn2",
 		BorderSizePixel = 0,
 		AutoButtonColor = false,
-		Text = "Get a key",
+		Text = "获取密钥呀",
 		TextTruncate = Enum.TextTruncate.AtEnd,
 		TextSize = 13,
 		TextColor3 = "text",
@@ -4301,7 +4301,7 @@ function UI.new(options)
 	}, left)
 	round(avatar, 16, "stroke")
 
-	text(left, "Welcome Back", 62, 215, 188, 14, 11, "muted")
+	text(left, "欢迎回来呀", 62, 215, 188, 14, 11, "muted")
 	local welcomeName = text(left, ((player and player.DisplayName) or "User") .. "!", 62, 229, 188, 16, 14, "text")
 	markBoldFont(welcomeName)
 	welcomeName.TextTruncate = Enum.TextTruncate.AtEnd
@@ -4310,7 +4310,7 @@ function UI.new(options)
 
 	local right = frame(content, 273, 0, 187, 260)
 
-	text(right, "Detected game", 20, 24, 147, 14, 11, "muted")
+	text(right, "游戏检测呀", 20, 24, 147, 14, 11, "muted")
 
 	local gameCard = frame(right, 20, 42, 147, 52, "card", 0)
 	round(gameCard, 8)
@@ -4325,18 +4325,18 @@ function UI.new(options)
 	}, gameCard)
 	round(gameImg, 7, "stroke")
 
-	local gameName = text(gameCard, "Loading...", 52, 10, 90, 14, 12, "text")
+	local gameName = text(gameCard, "加载中呀。。。", 52, 10, 90, 14, 12, "text")
 	gameName.TextTruncate = Enum.TextTruncate.AtEnd
-	local gameStatus = text(gameCard, "Checking...", 52, 27, 90, 13, 11, "muted")
+	local gameStatus = text(gameCard, "检查中呀。。。", 52, 27, 90, 13, 11, "muted")
 
 	local rows = frame(right, 0, 0, 187, 260)
 
 	text(rows, "Executor", 20, 106, 60, 14, 11, "muted")
-	local executorLabel = text(rows, "Detecting...", 80, 106, 87, 14, 11, "text", Enum.TextXAlignment.Right)
+	local executorLabel = text(rows, "检测中呀。。", 80, 106, 87, 14, 11, "text", Enum.TextXAlignment.Right)
 	executorLabel.TextTruncate = Enum.TextTruncate.AtEnd
 
 	text(rows, "Status", 20, 126, 60, 14, 11, "muted")
-	local statusValue = text(rows, "Key required", 80, 126, 87, 14, 11, "warn", Enum.TextXAlignment.Right)
+	local statusValue = text(rows, "需要密钥呀", 80, 126, 87, 14, 11, "warn", Enum.TextXAlignment.Right)
 
 	local rightDivider = frame(right, 20, 148, 147, 1, "stroke", 0)
 
@@ -4421,15 +4421,15 @@ function UI.new(options)
 		return num
 	end
 
-	local onlineNum = statBlock(12, "Online", "success")
-	local offlineNum = statBlock(80, "Offline", "muted")
+	local onlineNum = statBlock(12, "在线呀", "success")
+	local offlineNum = statBlock(80, "离线呀", "muted")
 
 	local extraItems = prep(discordExtra)
 	local rowsItems = prep(rows)
 	local discordIconItems = prep(discordIcon)
 
 	-- Information card: local stats only (valid keys, expired keys, last used)
-	local infoCard, infoIcon, infoTitle, infoSub = linkButton(254, "Information", "Tap to view", Images.KEY)
+	local infoCard, infoIcon, infoTitle, infoSub = linkButton(254, "信息呀", "点击查看呀", Images.KEY)
 	infoCard.Visible = SHOW_INFO_CARD
 	infoCard.ClipsDescendants = true
 	infoTitle.TextTruncate = Enum.TextTruncate.AtEnd
@@ -4457,11 +4457,11 @@ function UI.new(options)
 			text(extra, label, x + 10, 62, 50, 14, 10, "muted")
 			return num
 		end
-		infoUI.valid = stat(12, "Valid", "success")
-		infoUI.expired = stat(80, "Expired", "warn")
+		infoUI.valid = stat(12, "可用呀", "success")
+		infoUI.expired = stat(80, "发霉呀", "warn")
 
 		text(extra, "Last used", 12, 77, 56, 13, 10, "muted")
-		local lastUsed = text(extra, "Never", 66, 77, 69, 13, 11, "text", Enum.TextXAlignment.Right)
+		local lastUsed = text(extra, "还没有呀", 66, 77, 69, 13, 11, "text", Enum.TextXAlignment.Right)
 		lastUsed.TextTruncate = Enum.TextTruncate.AtEnd
 		infoUI.lastUsed = lastUsed
 	end
@@ -4469,7 +4469,7 @@ function UI.new(options)
 	infoUI.iconItems = prep(infoIcon)
 
 	-- Keyless Mode card: informational only (no click)
-	local keylessCard = linkButton(206, "Keyless Mode", "No key needed", Images.KEYLESS)
+	local keylessCard = linkButton(206, "无卡密呀", "字面意思呀", Images.KEYLESS)
 	keylessCard.Visible = SHOW_KEYLESS_CARD
 
 	local closeBtn = make("TextButton", {
@@ -4628,7 +4628,7 @@ function UI.new(options)
 			end)
 		end
 
-		statusValue.Text = "Keyless"
+		statusValue.Text = "无卡密呀"
 		setRole(statusValue, "TextColor3", "accent")
 	end
 
@@ -4671,10 +4671,10 @@ function UI.new(options)
 		end
 
 		if SUPPORTED_GAMES[game.PlaceId] then
-			gameStatus.Text = "Supported"
+			gameStatus.Text = "已认证呀"
 			setRole(gameStatus, "TextColor3", "success")
 		else
-			gameStatus.Text = "Not in our list"
+			gameStatus.Text = "不支持呀"
 			setRole(gameStatus, "TextColor3", "muted")
 		end
 	end)
@@ -4702,10 +4702,10 @@ function UI.new(options)
 		local fn = setclipboard or toclipboard
 		local ok = fn and pcall(fn, url)
 		if ok then
-			notify(label .. " copied", "The link is in your clipboard.", "success", iconKey)
+			notify(label .. " 已复制呀", "字面意思呀", "success", iconKey)
 			return true
 		end
-		notify("Couldn't copy", url, "warn", iconKey, 5)
+		notify("无法复制呀", url, "warn", iconKey, 5)
 		return false
 	end
 
@@ -4746,7 +4746,7 @@ function UI.new(options)
 					if ok and link then
 						copyLink(link, "Key link", "link")
 					else
-						notify("Couldn't get a key", tostring((not ok) and link or err or "Try again."), "warn", "link", 5)
+						notify("无法获取一密钥呀", tostring((not ok) and link or err or "重试呀"), "warn", "link", 5)
 					end
 				end)
 			end
@@ -4795,9 +4795,9 @@ function UI.new(options)
 				if link then
 					copyLink(link, "Key link", "link")
 				elseif err == "RATE_LIMITED" then
-					notify("Slow down", "Wait 5 minutes before requesting another link.", "warn", "link", 5)
+					notify("慢一点呀", "等5秒呀", "warn", "link", 5)
 				else
-					notify("Couldn't get a link", tostring(err or "Unknown error"), "warn", "link", 5)
+					notify("错误呀", tostring(err or "Unknown error"), "warn", "link", 5)
 				end
 			end)
 			return
@@ -4808,7 +4808,7 @@ function UI.new(options)
 			return
 		end
 
-		notify("No link set", "The key link isn't set.", "warn", "link")
+		notify("没有链接定义呀", "棍木呀", "warn", "link")
 	end)
 
 	local httpRequest = Http.request()
@@ -5141,7 +5141,7 @@ function UI.new(options)
 			return
 		end
 		if not HAS_DISCORD then
-			notify("Not configured", "No Discord link has been set.", "warn", "discord")
+			notify("dc没有呀", "棍木呀", "warn", "discord")
 			return
 		end
 		setDiscord(not discordOpen)
@@ -5151,7 +5151,7 @@ function UI.new(options)
 		if suppressClick then
 			return
 		end
-		copyLink(LINKS.discord, "Discord invite", "discord")
+		copyLink(LINKS.discord, "Discord邀请呀", "discord")
 	end)
 	linkHit.MouseEnter:Connect(function()
 		if discordOpen then
@@ -5166,7 +5166,7 @@ function UI.new(options)
 			return
 		end
 		if not HAS_WEBSITE then
-			notify("Not configured", "No website link has been set.", "warn", "link")
+			notify("网页正在开发呀", "棍木", "warn", "link")
 			return
 		end
 		copyLink(LINKS.website, "Website link", "link")
@@ -5209,7 +5209,7 @@ function UI.new(options)
 			if open then
 				refreshInfo()
 			end
-			setLabelText(infoSub, open and "Key history" or "Tap to view")
+			setLabelText(infoSub, open and "历史密钥呀" or "Tap to view")
 
 			layoutCards(false, open and infoCard or nil)
 
@@ -5397,7 +5397,7 @@ function UI.new(options)
 					attempts.lockedUntil = os.clock() + LOCKOUT_TIME
 				end
 
-				local detail = result.reason and tostring(result.reason) or "That key isn't valid. Get a new one."
+				local detail = result.reason and tostring(result.reason) or "重新获取呀"
 				if detail:lower():find("expir") then
 					STATS.expired += 1
 					saveStats()
@@ -5405,7 +5405,7 @@ function UI.new(options)
 				end
 				notify("Invalid key", detail, "error")
 			else
-				local detail = result and result.valid and tostring(result.valid) or "Couldn't check your key. Try again."
+				local detail = result and result.valid and tostring(result.valid) or "无法检查呀 再点一次呀"
 				notify("Something went wrong", detail, "error")
 			end
 			task.wait(0.35)
@@ -5417,13 +5417,13 @@ function UI.new(options)
 		ctx.attempts.fails = 0
 
 		if KEYLESS then
-			statusValue.Text = "Keyless"
+			statusValue.Text = "不要密钥呀"
 			setRole(statusValue, "TextColor3", "accent")
-			checkText.Text = "Keyless Access!"
+			checkText.Text = "享受这个黄片呀"
 		else
-			statusValue.Text = "Key valid"
+			statusValue.Text = "要密钥呀"
 			setRole(statusValue, "TextColor3", "success")
-			checkText.Text = isSavedKey and "Saved Key Found!" or "Correct Key!"
+			checkText.Text = isSavedKey and "已找到保存的密钥呀!" or "找到密钥呀"
 
 			if KEY_SAVE then
 				safeWriteFile(KEY_FILE, key)
@@ -5501,7 +5501,7 @@ function UI.new(options)
 			local callback = cfg.Callback
 			if type(callback) == "string" and callback ~= "" then
 				if not loadstring then
-					runError = "loadstring is not available"
+					runError = "loadstring 错误呀"
 					return
 				end
 				local fn, compileError = loadstring(callback)
@@ -5528,7 +5528,7 @@ function UI.new(options)
 		task.wait(0.35)
 
 		if runError then
-			notify("Script error", tostring(runError):sub(1, 80), "error", nil, 5)
+			notify("脚本错误呀", tostring(runError):sub(1, 80), "error", nil, 5)
 			task.wait(5.5)
 		end
 		root:Destroy()
@@ -5548,13 +5548,13 @@ function UI.new(options)
 
 		local locked = ctx.attempts.lockedUntil - os.clock()
 		if locked > 0 then
-			notify("Slow down", ("Too many wrong keys. Try again in %ds."):format(math.ceil(locked)), "warn", "key")
+			notify("慢一点呀", ("太多次了呀你慢点呀 在 %ds 后重试呀"):format(math.ceil(locked)), "warn", "key")
 			return
 		end
 
 		local key = keyBox.Text:match("^%s*(.-)%s*$")
 		if key == "" then
-			notify("Empty key", "Paste your key in the box first.", "warn", "key")
+			notify("空空如也的密钥呀", "你输入密钥了吗呀？", "warn", "key")
 			return
 		end
 
@@ -5679,7 +5679,7 @@ function UI.new(options)
 		spin:Cancel()
 		content.Visible = true
 		fadeContent(1, 0.35)
-		notify("Theme: " .. name, "Theme applied.", "info", "moon")
+		notify("已更换呀: " .. name, "已应用呀", "info", "moon")
 		task.wait(0.35)
 
 		state.ready = true
